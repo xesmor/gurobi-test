@@ -1,1 +1,2 @@
 gurobipy==13.0.2
+python 3.10.6
