@@ -1,0 +1,26 @@
+import gurobipy as gp
+from gurobipy import GRB
+ 
+# 1. 创建模型
+model = gp.Model("simple_optimization")
+ 
+# 2. 定义变量
+x = model.addVar(vtype=GRB.CONTINUOUS, name="x")
+y = model.addVar(vtype=GRB.CONTINUOUS, name="y")
+ 
+# 3. 目标函数：最大化 2x + 3y
+model.setObjective(2*x + 3*y, GRB.MAXIMIZE)
+ 
+# 4. 添加约束
+model.addConstr(x + y <= 10, "c1")
+model.addConstr(2*x + y <= 15, "c2")
+model.addConstr(x >= 0, "c3")
+model.addConstr(y >= 0, "c4")
+ 
+# 5. 求解
+model.optimize()
+ 
+# 6. 输出结果
+if model.status == GRB.OPTIMAL:
+    print(f"最优解：x = {x.X}, y = {y.X}")
+    print(f"最大目标值：{model.ObjVal}")
